@@ -60,7 +60,8 @@ export const deviceField: RxWidgetInfoAttributesFieldID = {
     name: 'device',
     label: label('device'),
     type: 'id',
-    filter: { type: 'channel' },
+    // eusec creates the camera as a device, below the channel <station>.cameras.
+    filter: { type: 'device' },
     noSubscribe: true,
     noInit: true,
 };

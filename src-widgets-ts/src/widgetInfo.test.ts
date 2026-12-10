@@ -1,6 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { DEFAULT_DIALOG_LOOK, dialogFields, dialogLook, playerProps } from './widgetInfo';
+import { DEFAULT_DIALOG_LOOK, deviceField, dialogFields, dialogLook, playerProps } from './widgetInfo';
+
+describe('deviceField', () => {
+    // eusec creates <station>.cameras as a channel and the camera below it as a device
+    // (onDeviceAdded in eusec main.ts); vis-2 hands filter.type to the object browser as the
+    // only types it lists. A channel filter offered the folder, never a camera (reported in the forum).
+    it('lists the camera objects of eusec in the object browser, not the cameras folder', () => {
+        expect(deviceField.filter).toEqual({ type: 'device' });
+    });
+});
 
 describe('dialogLook', () => {
     afterEach(() => vi.unstubAllGlobals());
