@@ -70,7 +70,7 @@ All widgets and their settings stay as they are.
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.1.0 (2026-12-10)
 
 - (typhosj) The object dialog of the "Camera" attribute lists the cameras. It offered only channels, but eusec creates each camera as a device, so no camera could be picked (reported in the forum)
 - (typhosj) New attribute "While the stream loads": shows a loading animation instead of the last event picture until the livestream plays; it stands still when the system asks for reduced motion
