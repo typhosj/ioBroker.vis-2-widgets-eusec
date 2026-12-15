@@ -47,6 +47,7 @@ function popup(socket: FakeSocket, overrides: Partial<EventPopupProps> = {}): Re
                 loadingView: 'picture',
                 ptz: 'never',
                 ptzRepeatMs: 500,
+                hiddenPresets: [],
             }}
             {...overrides}
         />

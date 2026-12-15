@@ -28,6 +28,10 @@ respective owners and are used here only to name the cameras the widgets work wi
 The dialog of the event popup and the snapshot takes its title, size, colours and font from the
 "Dialog" attribute group.
 
+eusec offers all four preset slots of a camera, also the empty ones, and does not report which
+slot holds a position. Every widget therefore shows four preset buttons; switch off the unused
+ones with the attributes Show "Preset 1" to Show "Preset 4".
+
 In every widget, pick the camera (`eusec.0.<station>.cameras.<camera>`) as "Camera"; all
 states are found from there.
 
@@ -69,6 +73,10 @@ All widgets and their settings stay as they are.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (typhosj) New attributes Show "Preset 1" to Show "Preset 4": switch off the button of a preset slot. The widgets showed a button for each of the four slots eusec offers, also for empty ones, because nobody reports which slot holds a position (reported in the forum)
 
 ### 1.1.0 (2026-12-10)
 

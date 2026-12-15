@@ -324,7 +324,7 @@ export function LivePlayer(props: LivePlayerProps): React.JSX.Element {
             {caps?.ptz && props.ptz !== 'never' && props.active ? (
                 <PtzOverlay
                     mode={props.ptz}
-                    presets={caps.presets}
+                    presets={caps.presets.filter(preset => !props.hiddenPresets.includes(preset.value))}
                     repeatMs={clampNumber(props.ptzRepeatMs, repeatMin, repeatMax, repeatDef)}
                     write={(name, val) => linkRef.current?.write(name, val)}
                 />

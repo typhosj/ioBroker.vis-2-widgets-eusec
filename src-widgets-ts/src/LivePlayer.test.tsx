@@ -37,6 +37,7 @@ function player(socket: FakeSocket, overrides: Partial<LivePlayerProps> = {}): R
             loadingView="picture"
             ptz="hover"
             ptzRepeatMs={500}
+            hiddenPresets={[]}
             {...overrides}
         />
     );
@@ -235,6 +236,35 @@ describe('LivePlayer', () => {
         const withPtz = await mount(player(ptz, { ptz: 'always' }));
         expect(withPtz.querySelector('[aria-label="vis_2_widgets_eusec_panLeft"]')).not.toBeNull();
     });
+
+    // eusec offers all four slots of the camera, also empty ones; nobody reports which hold a
+    // position, so the widget shows what the attributes leave switched on (reported in the forum).
+    it('shows only the preset buttons that are not switched off', async () => {
+        const presets = (hiddenPresets: number[]): Promise<HTMLElement> =>
+            mount(
+                player(
+                    fakeSocket({
+                        objects: cameraObjects(['start_stream', 'pan_left', 'preset_position'], {
+                            0: 'Preset 1',
+                            1: 'Preset 2',
+                            2: 'Preset 3',
+                            3: 'Preset 4',
+                        }),
+                        states: { [ALIVE]: stateOf(true) },
+                    }),
+                    { ptz: 'always', hiddenPresets },
+                ),
+            );
+        const labels = (container: HTMLElement): string[] =>
+            [...container.querySelectorAll('[aria-label^="Preset"]')].map(
+                button => button.getAttribute('aria-label') ?? '',
+            );
+        expect(labels(await presets([]))).toEqual(['Preset 1', 'Preset 2', 'Preset 3', 'Preset 4']);
+        expect(labels(await presets([1, 2, 3]))).toEqual(['Preset 1']);
+        // A slot eusec does not define changes nothing; all four off leaves no preset row.
+        expect(labels(await presets([7]))).toHaveLength(4);
+        expect(labels(await presets([0, 1, 2, 3]))).toEqual([]);
+    });
 });
 
 describe('EusecLive', () => {
@@ -249,6 +279,10 @@ describe('EusecLive', () => {
             'loadingView',
             'ptz',
             'ptzRepeat',
+            'preset1',
+            'preset2',
+            'preset3',
+            'preset4',
             'mode',
         ]);
     });

@@ -25,9 +25,17 @@ export interface PlayerSettings {
     ptz: PtzMode;
     /** Raw repeat interval attribute (ms). */
     ptzRepeatMs: unknown;
+    /** Values of `preset_position` whose button is switched off. */
+    hiddenPresets: number[];
 }
 
 const label = (key: string): string => `${I18N_PREFIX}${key}`;
+
+/**
+ * eusec creates `preset_position` with the four slots of the camera, 0 to 3, but nobody reports
+ * which slot holds a position; the attributes preset1 to preset4 switch the buttons off by hand.
+ */
+const PRESET_SLOTS = [0, 1, 2, 3];
 
 /**
  * The widget info every widget of this set shares.
@@ -105,6 +113,13 @@ export const playerFields: RxWidgetInfoAttributesField[] = [
         max: LIMITS.ptzRepeatMs.max,
         default: LIMITS.ptzRepeatMs.def,
     },
+    ...PRESET_SLOTS.map((slot): RxWidgetInfoAttributesField => ({
+        name: `preset${slot + 1}`,
+        label: label(`preset${slot + 1}`),
+        type: 'checkbox',
+        default: true,
+        hidden: data => data.ptz === 'never',
+    })),
     { name: 'mode', label: label('mode'), type: 'text', default: 'mse' },
 ];
 
@@ -117,6 +132,9 @@ export const playerFields: RxWidgetInfoAttributesField[] = [
 export function ptzMode(value: unknown): PtzMode {
     return value === 'always' || value === 'never' ? value : 'hover';
 }
+
+// A binding hands the checkbox over as text.
+const switchedOff = (value: unknown): boolean => value === false || value === 'false';
 
 /**
  * The player attributes of a widget's rxData.
@@ -133,6 +151,8 @@ export function playerProps(data: Record<string, unknown>): PlayerSettings {
         loadingView: data.loadingView === 'spinner' ? 'spinner' : 'picture',
         ptz: ptzMode(data.ptz),
         ptzRepeatMs: data.ptzRepeat,
+        // Shown unless switched off: widgets saved before the attributes existed keep all buttons.
+        hiddenPresets: PRESET_SLOTS.filter(slot => switchedOff(data[`preset${slot + 1}`])),
     };
 }
 

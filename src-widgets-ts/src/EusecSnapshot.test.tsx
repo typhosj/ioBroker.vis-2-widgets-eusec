@@ -30,6 +30,7 @@ async function mount(props: Partial<SnapshotTileProps>, socket = fakeSocket()): 
                     loadingView: 'picture',
                     ptz: 'never',
                     ptzRepeatMs: 500,
+                    hiddenPresets: [],
                 }}
                 {...props}
             />,

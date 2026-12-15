@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { DEFAULT_DIALOG_LOOK, deviceField, dialogFields, dialogLook, playerProps } from './widgetInfo';
+import { DEFAULT_DIALOG_LOOK, deviceField, dialogFields, dialogLook, playerFields, playerProps } from './widgetInfo';
 
 describe('deviceField', () => {
     // eusec creates <station>.cameras as a channel and the camera below it as a device
@@ -86,5 +86,27 @@ describe('playerProps', () => {
         expect(playerProps({}).loadingView).toBe('picture');
         expect(playerProps({ loadingView: 'Spinner' }).loadingView).toBe('picture');
         expect(playerProps({ loadingView: true }).loadingView).toBe('picture');
+    });
+
+    it('switches off only the preset buttons whose checkbox is off', () => {
+        expect(playerProps({ preset2: false, preset3: 'false', preset4: true }).hiddenPresets).toEqual([1, 2]);
+        // Saved before the attributes existed, or a stray value: every button stays.
+        expect(playerProps({}).hiddenPresets).toEqual([]);
+        expect(playerProps({ preset1: 0, preset2: '', preset3: null, preset4: 'off' }).hiddenPresets).toEqual([]);
+        expect(playerProps({ preset1: false, preset2: false, preset3: false, preset4: false }).hiddenPresets).toEqual([
+            0, 1, 2, 3,
+        ]);
+    });
+
+    it('offers a checkbox per preset slot, on by default and hidden without pan and tilt controls', () => {
+        const presets = playerFields.filter(field => field.name?.startsWith('preset'));
+        expect(presets.map(field => field.name)).toEqual(['preset1', 'preset2', 'preset3', 'preset4']);
+        for (const field of presets) {
+            expect(field).toMatchObject({ type: 'checkbox', default: true });
+            const hidden = (field as { hidden: (data: Record<string, unknown>) => boolean }).hidden;
+            expect(hidden({ ptz: 'never' })).toBe(true);
+            expect(hidden({ ptz: 'hover' })).toBe(false);
+            expect(hidden({})).toBe(false);
+        }
     });
 });
