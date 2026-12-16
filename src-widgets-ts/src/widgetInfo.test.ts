@@ -1,6 +1,23 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import EusecEventPopup from './EusecEventPopup';
+import EusecLive from './EusecLive';
+import EusecSnapshot from './EusecSnapshot';
 import { DEFAULT_DIALOG_LOOK, deviceField, dialogFields, dialogLook, playerFields, playerProps } from './widgetInfo';
+
+describe('palette preview', () => {
+    // vis-2 draws visPrev in the palette: an image URL as <img>, anything else as HTML. An empty
+    // string drew nothing, and the editor showed the three widgets without an icon.
+    it.each([EusecLive, EusecEventPopup, EusecSnapshot])('%o brings an icon of its own', widget => {
+        const prev = widget.getWidgetInfo().visPrev;
+        expect(prev).toMatch(/^<svg [^>]*viewBox="0 0 24 24"[^>]*>.*<path d="M[^"]+"/);
+    });
+
+    it('gives each widget a different icon', () => {
+        const prevs = [EusecLive, EusecEventPopup, EusecSnapshot].map(widget => widget.getWidgetInfo().visPrev);
+        expect(new Set(prevs).size).toBe(3);
+    });
+});
 
 describe('deviceField', () => {
     // eusec creates <station>.cameras as a channel and the camera below it as a device

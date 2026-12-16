@@ -37,17 +37,33 @@ const label = (key: string): string => `${I18N_PREFIX}${key}`;
  */
 const PRESET_SLOTS = [0, 1, 2, 3];
 
+const SET_COLOR = '#0099d8';
+
+/**
+ * Palette icons, the shapes of Material Icons (Apache 2.0): Videocam, NotificationsActive and
+ * PhotoCamera. vis-2 draws a visPrev that is no image URL as HTML in a 30 px box, so the SVG lives
+ * inline and the package ships no picture files.
+ */
+const ICONS = {
+    tplVis2EusecLive:
+        '<path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11z"/>',
+    tplVis2EusecEventPopup:
+        '<path d="M7.58 4.08 6.15 2.65C3.75 4.48 2.17 7.3 2.03 10.5h2c.15-2.65 1.51-4.97 3.55-6.42m12.39 6.42h2c-.15-3.2-1.73-6.02-4.12-7.85l-1.42 1.43c2.02 1.45 3.39 3.77 3.54 6.42M18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18q.15-.36.15-.78h-4c.01 1.1.9 2 2.01 2"/>',
+    tplVis2EusecSnapshot:
+        '<path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5"/><circle cx="12" cy="12" r="3.2"/>',
+};
+
 /**
  * The widget info every widget of this set shares.
  *
- * @param id Template ID
+ * @param id Template ID, one with an icon in ICONS
  * @param widgetLabel Translation key of the widget name, without prefix
  * @param fields Attributes
  * @param groups Further attribute groups after the common one
  * @returns The widget info
  */
 export function createInfo(
-    id: string,
+    id: keyof typeof ICONS,
     widgetLabel: string,
     fields: RxWidgetInfoAttributesField[],
     groups: RxWidgetInfoGroup[] = [],
@@ -56,10 +72,10 @@ export function createInfo(
         id,
         visSet: 'vis-2-widgets-eusec',
         visSetLabel: label('set'),
-        visSetColor: '#0099d8',
+        visSetColor: SET_COLOR,
         visName: id,
         visWidgetLabel: label(widgetLabel),
-        visPrev: '',
+        visPrev: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" fill="${SET_COLOR}">${ICONS[id]}</svg>`,
         visAttrs: [{ name: 'common', fields }, ...groups],
     };
 }
