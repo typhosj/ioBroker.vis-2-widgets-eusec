@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import EusecEventPopup from './EusecEventPopup';
 import EusecLive from './EusecLive';
 import EusecSnapshot from './EusecSnapshot';
+import translations from './translations';
 import { DEFAULT_DIALOG_LOOK, deviceField, dialogFields, dialogLook, playerFields, playerProps } from './widgetInfo';
 
 describe('palette preview', () => {
@@ -16,6 +17,20 @@ describe('palette preview', () => {
     it('gives each widget a different icon', () => {
         const prevs = [EusecLive, EusecEventPopup, EusecSnapshot].map(widget => widget.getWidgetInfo().visPrev);
         expect(new Set(prevs).size).toBe(3);
+    });
+
+    // vis-2 shows visHelp translated in the tooltip of the palette; a key without a text shows the key.
+    it.each([EusecLive, EusecEventPopup, EusecSnapshot])('%o has a translated help text', widget => {
+        const help = widget.getWidgetInfo().visHelp;
+        expect(help).toMatch(/_help$/);
+        expect((translations as Record<string, Record<string, string>>).en[help!]).toBeTruthy();
+    });
+
+    // Without visDefaultStyle a dropped widget gets the size vis-2 picks, not the 16:9 of a camera.
+    it('drops the camera widgets in 16:9 and the popup marker small', () => {
+        expect(EusecLive.getWidgetInfo().visDefaultStyle).toEqual({ width: 320, height: 180 });
+        expect(EusecSnapshot.getWidgetInfo().visDefaultStyle).toEqual({ width: 320, height: 180 });
+        expect(EusecEventPopup.getWidgetInfo().visDefaultStyle).toEqual({ width: 200, height: 50 });
     });
 });
 

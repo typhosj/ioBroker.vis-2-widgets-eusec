@@ -17,6 +17,7 @@ import {
     dialogLook,
     playerFields,
     playerProps,
+    VIDEOCAM_PATH,
 } from './widgetInfo';
 
 /** How often "3 minutes ago" is recomputed. */
@@ -150,7 +151,7 @@ export function SnapshotTile(props: SnapshotTileProps): React.JSX.Element {
                         >
                             <path
                                 fill="currentColor"
-                                d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"
+                                d={VIDEOCAM_PATH}
                             />
                         </svg>
                         <span>{device ? t('noPicture') : t('noDevice')}</span>
@@ -184,7 +185,6 @@ export default class EusecSnapshot extends Base {
     static getWidgetInfo(): RxWidgetInfo {
         return createInfo(
             'tplVis2EusecSnapshot',
-            'snapshot_widget',
             [
                 deviceField,
                 { name: 'tapOpensLive', label: `${I18N_PREFIX}tapOpensLive`, type: 'checkbox', default: true },

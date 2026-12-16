@@ -78,6 +78,8 @@ All widgets and their settings stay as they are.
 
 - (typhosj) New attributes Show "Preset 1" to Show "Preset 4": switch off the button of a preset slot. The widgets showed a button for each of the four slots eusec offers, also for empty ones, because nobody reports which slot holds a position (reported in the forum)
 - (typhosj) The three widgets show an icon in the widget palette of the editor. They had none
+- (typhosj) The tooltip in the widget palette describes what each widget does
+- (typhosj) A newly placed live or snapshot widget starts at 320 × 180 px, the 16:9 of a camera picture
 
 ### 1.1.0 (2026-12-10)
 

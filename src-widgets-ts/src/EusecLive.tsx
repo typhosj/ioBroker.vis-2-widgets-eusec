@@ -11,7 +11,7 @@ const Base: typeof VisRxWidget<Record<string, unknown>> = window.visRxWidget;
 export default class EusecLive extends Base {
     /** Attributes and name of the widget in the vis-2 editor. */
     static getWidgetInfo(): RxWidgetInfo {
-        return createInfo('tplVis2EusecLive', 'live_widget', [deviceField, ...playerFields]);
+        return createInfo('tplVis2EusecLive', [deviceField, ...playerFields]);
     }
 
     /** Instance access to the static widget info, which vis-2 calls. */

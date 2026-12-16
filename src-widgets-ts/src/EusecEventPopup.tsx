@@ -195,7 +195,6 @@ export default class EusecEventPopup extends Base {
     static getWidgetInfo(): RxWidgetInfo {
         return createInfo(
             'tplVis2EusecEventPopup',
-            'popup_widget',
             [
                 deviceWithPrefill,
                 triggerField(1),
