@@ -74,7 +74,7 @@ All widgets and their settings stay as they are.
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.2.0 (2026-12-16)
 
 - (typhosj) New attributes Show "Preset 1" to Show "Preset 4": switch off the button of a preset slot. The widgets showed a button for each of the four slots eusec offers, also for empty ones, because nobody reports which slot holds a position (reported in the forum)
 - (typhosj) The three widgets show an icon in the widget palette of the editor. They had none
@@ -111,10 +111,6 @@ All widgets and their settings stay as they are.
 
 - (typhosj) The widgets are translated into all eleven languages of ioBroker
 - (typhosj) The keyboard focus stays inside the livestream dialog while it is open
-
-### 0.1.0 (2026-10-13)
-
-- (typhosj) Initial version: live player, event popup and snapshot widget
 
 [Older changelog entries](CHANGELOG_OLD.md)
 

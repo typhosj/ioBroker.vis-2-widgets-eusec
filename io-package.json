@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-2-widgets-eusec",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "news": {
+      "1.2.0": {
+        "en": "Buttons of unused preset positions can be switched off (reported in the forum)\nThe widgets show an icon and a short description in the widget palette of the editor\nNew live and snapshot widgets are placed in the 16:9 format of a camera picture",
+        "de": "Tasten unbenutzter Preset-Positionen lassen sich ausblenden (im Forum gemeldet)\nDie Widgets zeigen in der Widget-Palette des Editors ein Symbol und eine kurze Beschreibung\nNeue Live- und Schnappschuss-Widgets werden im 16:9-Format eines Kamerabilds eingefügt",
+        "ru": "Кнопки неиспользуемых предустановленных позиций можно отключить (сообщение на форуме)\nВиджеты показывают значок и краткое описание в палитре виджетов редактора\nНовые виджеты прямой трансляции и снимка размещаются в формате 16:9, как изображение камеры",
+        "pt": "Os botões de posições predefinidas não usadas podem ser desativados (relatado no fórum)\nOs widgets mostram um ícone e uma breve descrição na paleta de widgets do editor\nNovos widgets ao vivo e de instantâneo são colocados no formato 16:9 de uma imagem de câmera",
+        "nl": "Knoppen van ongebruikte presetposities kunnen worden uitgeschakeld (gemeld op het forum)\nDe widgets tonen een pictogram en een korte beschrijving in het widgetpalet van de editor\nNieuwe live- en momentopnamewidgets worden geplaatst in het 16:9-formaat van een camerabeeld",
+        "fr": "Les boutons des positions prédéfinies inutilisées peuvent être désactivés (signalé sur le forum)\nLes widgets affichent une icône et une courte description dans la palette de widgets de l'éditeur\nLes nouveaux widgets en direct et d'instantané sont placés au format 16:9 d'une image de caméra",
+        "it": "I pulsanti delle posizioni preimpostate non usate possono essere disattivati (segnalato nel forum)\nI widget mostrano un'icona e una breve descrizione nella palette dei widget dell'editor\nI nuovi widget live e istantanea vengono inseriti nel formato 16:9 di un'immagine della telecamera",
+        "es": "Los botones de las posiciones predefinidas sin usar se pueden desactivar (informado en el foro)\nLos widgets muestran un icono y una breve descripción en la paleta de widgets del editor\nLos nuevos widgets en directo y de instantánea se colocan en el formato 16:9 de una imagen de cámara",
+        "pl": "Przyciski nieużywanych pozycji predefiniowanych można wyłączyć (zgłoszone na forum)\nWidżety pokazują ikonę i krótki opis w palecie widżetów edytora\nNowe widżety na żywo i migawki są umieszczane w formacie 16:9 obrazu z kamery",
+        "uk": "Кнопки невикористаних попередньо встановлених позицій можна вимкнути (повідомлено на форумі)\nВіджети показують значок і короткий опис у палітрі віджетів редактора\nНові віджети прямої трансляції та знімка розміщуються у форматі 16:9, як зображення камери",
+        "zh-cn": "可以关闭未使用的预置位按钮（论坛反馈）\n小部件在编辑器的小部件面板中显示图标和简短说明\n新的实时和快照小部件以摄像头画面的 16:9 比例放置"
+      },
       "1.1.0": {
         "en": "The object dialog of the camera attribute now lists the cameras\nNew option: a loading animation instead of the event picture while the stream loads\nThe event popup also opens for an event that happened while the page had lost its connection\nAfter a lost connection, live view and snapshot show what changed meanwhile",
         "de": "Der Objektdialog des Kamera-Attributs listet jetzt die Kameras\nNeue Option: eine Ladeanimation statt des Ereignisbilds, solange der Stream lädt\nDas Ereignis-Popup öffnet sich auch für ein Ereignis, das während einer Verbindungsunterbrechung der Seite eintrat\nNach einer Verbindungsunterbrechung zeigen Live-Ansicht und Snapshot, was sich inzwischen geändert hat",
