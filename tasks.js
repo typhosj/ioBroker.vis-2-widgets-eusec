@@ -1,13 +1,14 @@
 const { cpSync, existsSync, mkdirSync, rmSync, statSync } = require('node:fs');
-const { execFileSync } = require('node:child_process');
+const { execSync } = require('node:child_process');
 
 const adapterName = require('./package.json').name.replace('iobroker.', '');
 const srcTs = `${__dirname}/src-widgets-ts/`;
 const widgetTarget = `${__dirname}/widgets/${adapterName}`;
 
-// npm is npm.cmd on Windows, which only runs through a shell. Every argument below is a fixed
-// literal, never user input.
-const npm = (args, cwd) => execFileSync('npm', args, { cwd, shell: true, stdio: 'inherit' });
+// npm is npm.cmd on Windows, which only runs through a shell. One command string, because Node 24
+// deprecates an argument array together with `shell: true` (DEP0190). Every argument below is a
+// fixed literal, never user input.
+const npm = (args, cwd) => execSync(`npm ${args.join(' ')}`, { cwd, stdio: 'inherit' });
 
 rmSync(`${srcTs}build`, { recursive: true, force: true });
 rmSync(widgetTarget, { recursive: true, force: true });
